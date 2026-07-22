@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Convite · Lorcana Collection</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #1b1140 0%, #0c0720 55%, #080418 100%);
+    color: #f4efff; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px 22px; text-align: center;
+  }
+  .card {
+    max-width: 380px; width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(251,190,79,0.4);
+    border-radius: 26px; padding: 34px 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+  .spark { font-size: 34px; margin-bottom: 8px; }
+  h1 { font-size: 21px; font-weight: 800; letter-spacing: .2px; margin-bottom: 6px; }
+  .nick { color: #fbbe4f; font-weight: 800; }
+  p { color: #b9aee0; font-size: 13.5px; line-height: 1.5; margin-bottom: 22px; }
+  .btn {
+    display: inline-block; width: 100%;
+    background: linear-gradient(135deg, #fbbe4f, #e7a62f);
+    color: #140b2c; font-weight: 800; font-size: 15px;
+    padding: 15px 20px; border-radius: 14px; text-decoration: none;
+    border: none; cursor: pointer;
+  }
+  .soon {
+    margin-top: 20px; padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #8c82ad; font-size: 12px; line-height: 1.5;
+  }
+  .soon b { color: #cdbef2; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="spark">✦</div>
+    <h1>bora ser amigos no <br/>Lorcana Collection</h1>
+    <p><span class="nick" id="nick">@amigo</span> quer te adicionar pra você ver a coleção e trocar cartas.</p>
+    <a class="btn" id="openBtn" href="#">abrir no app</a>
+    <div class="soon" id="soon">
+      <b>ainda não tem o app?</b><br/>
+      ele está chegando em breve 💛<br/>
+      quando instalar, é só abrir este link de novo — ou procurar por
+      <b id="nick2">@amigo</b> dentro do app.
+    </div>
+  </div>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var nick = (params.get('nick') || '').trim();
+    var safe = nick.replace(/[^A-Za-z0-9_.-]/g, '');
+    if (safe) {
+      document.getElementById('nick').textContent = '@' + safe;
+      document.getElementById('nick2').textContent = '@' + safe;
+    }
+    var deepLink = 'lorcanacollection://friend/' + encodeURIComponent(safe);
+    document.getElementById('openBtn').setAttribute('href', deepLink);
+
+    // Tenta abrir o app automaticamente. Se nada acontecer (app não instalado),
+    // a página continua mostrando a mensagem de "em breve".
+    function tryOpen() {
+      if (!safe) return;
+      window.location.href = deepLink;
+    }
+    document.getElementById('openBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      tryOpen();
+    });
+    // auto-tentativa 1x ao abrir
+    setTimeout(tryOpen, 350);
+  })();
+</script>
+</body>
+</html>
